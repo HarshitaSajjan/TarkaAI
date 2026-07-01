@@ -1,0 +1,49 @@
+[
+  {
+    "query": "What are the main approaches to reducing hallucination in LLMs?",
+    "answer_key": {
+      "expected_keywords": ["retrieval", "grounding", "fine-tuning", "verification"],
+      "expected_citation_domains": ["arxiv.org"]
+    },
+    "fixtures": {
+      "decompose": {
+        "sub_questions": [
+          {"id": "q1", "text": "What is RAG and how does it reduce hallucination?", "rationale": "Retrieval grounding is a primary mitigation strategy"},
+          {"id": "q2", "text": "How does fine-tuning on verified data reduce hallucination?", "rationale": "Training-time mitigation is a second major axis"}
+        ]
+      },
+      "retrieve": {
+        "q1": [
+          {"sub_question_id": "q1", "source_type": "academic", "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP", "url": "https://arxiv.org/abs/2005.11401", "snippet": "RAG combines retrieval with generation to ground outputs in retrieved documents, reducing hallucination."}
+        ],
+        "q2": [
+          {"sub_question_id": "q2", "source_type": "academic", "title": "Fine-tuning Language Models for Factuality", "url": "https://arxiv.org/abs/2311.08401", "snippet": "Fine-tuning on verified factual data and using verification-based reward signals reduces hallucination rates."}
+        ]
+      },
+      "critique": {
+        "q1": {"is_sufficient": true, "missing_aspects": [], "confidence": 0.9},
+        "q2": {"is_sufficient": true, "missing_aspects": [], "confidence": 0.85}
+      },
+      "synthesize": {
+        "summary": "Hallucination reduction in LLMs primarily relies on retrieval-based grounding and fine-tuning for factuality, often combined with verification mechanisms.",
+        "key_findings": [
+          "Retrieval-augmented generation grounds outputs in retrieved evidence, reducing unsupported claims.",
+          "Fine-tuning on verified data with factuality-focused reward signals reduces hallucination at the model level.",
+          "Verification layers that check generated claims against sources add a final safety net."
+        ],
+        "flowchart_nodes": [
+          {"id": "n1", "label": "Query"},
+          {"id": "n2", "label": "Retrieval Grounding"},
+          {"id": "n3", "label": "Fine-tuning for Factuality"},
+          {"id": "n4", "label": "Verification"}
+        ],
+        "flowchart_edges": [
+          {"source": "n1", "target": "n2", "label": null},
+          {"source": "n1", "target": "n3", "label": null},
+          {"source": "n2", "target": "n4", "label": null},
+          {"source": "n3", "target": "n4", "label": null}
+        ]
+      }
+    }
+  }
+]
